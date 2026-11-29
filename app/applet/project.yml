@@ -1,6 +1,6 @@
-name: LocalDictate
+name: SpeakFart
 options:
-  bundleIdPrefix: com.localdictate
+  bundleIdPrefix: com.speakfart
   deploymentTarget:
     macOS: "14.0"
 packages:
@@ -11,17 +11,17 @@ packages:
     url: https://github.com/ml-explore/mlx-swift-lm
     from: 3.32.3
 targets:
-  LocalDictate:
+  SpeakFart:
     type: application
     platform: macOS
     sources: [Sources]
     info:
       path: Sources/Info.plist
     entitlements:
-      path: Sources/LocalDictate.entitlements
+      path: Sources/SpeakFart.entitlements
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.localdictate.app
+        PRODUCT_BUNDLE_IDENTIFIER: com.speakfart.app
         MACOSX_DEPLOYMENT_TARGET: "14.0"
         SWIFT_VERSION: "5.0"
         CODE_SIGN_IDENTITY: "-"

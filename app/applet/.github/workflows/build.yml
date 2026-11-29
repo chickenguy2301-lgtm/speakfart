@@ -18,8 +18,8 @@ jobs:
 
       - name: Build App
         run: |
-          xcodebuild -project LocalDictate.xcodeproj \
-            -scheme LocalDictate \
+          xcodebuild -project SpeakFart.xcodeproj \
+            -scheme SpeakFart \
             -configuration Release \
             -destination "platform=macOS,arch=arm64" \
             -derivedDataPath build \
@@ -30,10 +30,10 @@ jobs:
       - name: Zip App
         run: |
           cd build/Build/Products/Release
-          zip -r ../../../../LocalDictate-macOS-arm64.zip LocalDictate.app
+          zip -r ../../../../SpeakFart-macOS-arm64.zip SpeakFart.app
 
       - name: Upload Downloadable Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: LocalDictate-macOS-arm64
-          path: LocalDictate-macOS-arm64.zip
+          name: SpeakFart-macOS-arm64
+          path: SpeakFart-macOS-arm64.zip
