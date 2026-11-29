@@ -7,6 +7,9 @@ on:
 jobs:
   build:
     runs-on: macos-15
+    defaults:
+      run:
+        working-directory: app/applet
     steps:
       - uses: actions/checkout@v4
 
@@ -31,7 +34,7 @@ jobs:
       - name: Zip App
         run: |
           cd build/Build/Products/Release
-          zip -r ../../../../SpeakFart-macOS-arm64.zip SpeakFart.app
+          zip -r "${{ github.workspace }}/SpeakFart-macOS-arm64.zip" SpeakFart.app
 
       - name: Upload Downloadable Artifact
         uses: actions/upload-artifact@v4
