@@ -1,0 +1,38 @@
+name: LocalDictate
+options:
+  bundleIdPrefix: com.localdictate
+  deploymentTarget:
+    macOS: "14.0"
+packages:
+  WhisperKit:
+    url: https://github.com/argmaxinc/WhisperKit.git
+    from: 0.9.0
+  MLXSwiftLM:
+    url: https://github.com/ml-explore/mlx-swift-lm
+    from: 3.32.3
+targets:
+  LocalDictate:
+    type: application
+    platform: macOS
+    sources: [Sources]
+    info:
+      path: Sources/Info.plist
+    entitlements:
+      path: Sources/LocalDictate.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.localdictate.app
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+        SWIFT_VERSION: "5.0"
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGNING_REQUIRED: "NO"
+        ENABLE_HARDENED_RUNTIME: "YES"
+    dependencies:
+      - package: WhisperKit
+        product: WhisperKit
+      - package: MLXSwiftLM
+        product: MLXLLM
+      - package: MLXSwiftLM
+        product: MLXLMCommon
+      - package: MLXSwiftLM
+        product: MLX
