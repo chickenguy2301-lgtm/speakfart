@@ -2,14 +2,20 @@ name: SpeakFart
 options:
   bundleIdPrefix: com.speakfart
   deploymentTarget:
-    macOS: "14.0"
+    macOS: "15.0"
 packages:
   WhisperKit:
     url: https://github.com/argmaxinc/WhisperKit.git
     from: 0.9.0
   MLXSwiftLM:
-    url: https://github.com/ml-explore/mlx-swift-lm
+    url: https://github.com/ml-explore/mlx-swift-lm.git
     from: 3.32.3
+  SwiftHuggingFace:
+    url: https://github.com/huggingface/swift-huggingface.git
+    from: 0.4.0
+  SwiftTransformers:
+    url: https://github.com/huggingface/swift-transformers.git
+    from: 1.3.5
 targets:
   SpeakFart:
     type: application
@@ -22,7 +28,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.speakfart.app
-        MACOSX_DEPLOYMENT_TARGET: "14.0"
+        MACOSX_DEPLOYMENT_TARGET: "15.0"
         SWIFT_VERSION: "5.0"
         CODE_SIGN_IDENTITY: "-"
         CODE_SIGNING_REQUIRED: "NO"
@@ -35,4 +41,8 @@ targets:
       - package: MLXSwiftLM
         product: MLXLMCommon
       - package: MLXSwiftLM
-        product: MLX
+        product: MLXHuggingFace
+      - package: SwiftHuggingFace
+        product: HuggingFace
+      - package: SwiftTransformers
+        product: Tokenizers

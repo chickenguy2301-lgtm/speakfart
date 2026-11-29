@@ -1,8 +1,10 @@
 import Foundation
-import MLX
+import HuggingFace
+import MLXHuggingFace
 import MLXLLM
 import MLXLMCommon
 import Observation
+import Tokenizers
 
 enum CleanupMode: String, CaseIterable, Identifiable, Codable {
     case basic
@@ -45,9 +47,9 @@ final class TextCleaner {
     func preloadAdvancedModel() async throws {
         guard modelContainer == nil else { return }
 
-        MLX.GPU.set(cacheLimit: 256 * 1024 * 1024)
-
         let container = try await LLMModelFactory.shared.loadContainer(
+            from: #hubDownloader(),
+            using: #huggingFaceTokenizerLoader(),
             configuration: LLMRegistry.llama3_2_3B_4bit
         ) { [weak self] progress in
             Task { @MainActor [weak self] in
